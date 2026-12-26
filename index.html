@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyectos Sz Ch — Aplicaciones rápidas, ligeras y seguras</title>
+  <meta name="description" content="Estudio independiente de desarrollo de software. Aplicaciones móviles y de escritorio rápidas, ligeras, privadas y sin anuncios." />
+  <style>
+    :root {
+      --bg-dark: #0a162e;
+      --bg-card: #122447;
+      --accent: #2082e1;
+      --accent-light: #78cdff;
+      --text-main: #ffffff;
+      --text-muted: #b8d0eb;
+      --border: rgba(120, 205, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(160deg, #0a162e 0%, #102a54 55%, #164f96 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    header {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 22px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #10254b, #1d6ec8);
+      border: 2px solid var(--accent-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .emblem span {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .emblem small {
+      font-size: 0.62rem;
+      letter-spacing: 1.6px;
+      color: var(--accent-light);
+      margin-top: 2px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      width: 6px;
+      height: 24px;
+      background: var(--accent-light);
+      border-radius: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(18, 36, 71, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-light);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      background: rgba(120, 205, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2d92f2;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--accent-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(120, 205, 255, 0.12);
+    }
+
+    .about-box {
+      background: rgba(18, 36, 71, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      color: var(--text-muted);
+    }
+
+    .about-box p + p {
+      margin-top: 12px;
+    }
+
+    /* Contact */
+    .contact-box {
+      text-align: center;
+      background: rgba(18, 36, 71, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 24px;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 0 42px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="emblem">
+        <span>SzCh</span>
+        <small>PROYECTOS</small>
+      </div>
+      <h1>Proyectos Sz Ch</h1>
+      <p class="subtitle">
+        Estudio independiente de desarrollo de software enfocado en aplicaciones móviles y utilidades rápidas, ligeras y seguras.
+      </p>
+      <span class="badge">Sin anuncios</span>
+    </header>
+
+    <main>
+      <section id="apps">
+        <h2>Nuestras Aplicaciones</h2>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="tag">Android • Productividad</span>
+              <h3>Apex PDF</h3>
+              <p>
+                Lector, escáner y gestor de documentos PDF 100% offline. Permite unir, extraer, comprimir, añadir fotos y proteger carpetas con contraseña local.
+              </p>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-outline" href="https://ernestsc91.github.io/apex-pdf-privacy/" target="_blank" rel="noopener">Política de Privacidad</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Android • Finanzas</span>
+              <h3>Kmbio Vzla</h3>
+              <p>
+                Consulta rápida de tasas de cambio de referencia en Venezuela con widget personalizable para la pantalla de inicio.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="tag">Windows • Escritorio</span>
+              <h3>Kronos PDF</h3>
+              <p>
+                Visor y editor de documentos PDF de escritorio ligero, diseñado para trabajar con archivos locales de forma ágil y sin consumo excesivo de recursos.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="nosotros">
+        <h2>Filosofía de Desarrollo</h2>
+        <div class="about-box">
+          <p>
+            En <strong>Proyectos Sz Ch</strong> desarrollamos herramientas pensadas para resolver tareas reales del día a día sin complicaciones innecesarias.
+          </p>
+          <p>
+            Priorizamos el respeto a la privacidad, el procesamiento local de los archivos, el bajo consumo de recursos y una experiencia limpia libre de publicidad invasiva.
+          </p>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <h2>Contacto y Soporte</h2>
+        <div class="contact-box">
+          <p>¿Tienes dudas, sugerencias o necesitas soporte técnico con alguna de nuestras aplicaciones?</p>
+          <div class="card-links" style="justify-content: center;">
+            <a class="btn btn-primary" href="mailto:proyectos.szch@gmail.com">proyectos.szch@gmail.com</a>
+            <a class="btn btn-outline" href="https://github.com/ernestsc91" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Proyectos Sz Ch — Venezuela. Todos los derechos reservados.
+    </footer>
+  </div>
+</body>
+</html>
