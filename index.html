@@ -14,6 +14,9 @@
       --text-main: #ffffff;
       --text-muted: #b8d0eb;
       --border: rgba(120, 205, 255, 0.22);
+      --dev-bg: rgba(255, 193, 7, 0.14);
+      --dev-text: #ffd54f;
+      --dev-border: rgba(255, 213, 79, 0.35);
     }
 
     * {
@@ -150,6 +153,18 @@
       width: fit-content;
     }
 
+    .status-dev {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--dev-text);
+      background: var(--dev-bg);
+      border: 1px solid var(--dev-border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
     .card h3 {
       font-size: 1.25rem;
       margin-bottom: 10px;
@@ -269,6 +284,9 @@
                 Consulta rápida de tasas de cambio de referencia en Venezuela con widget personalizable para la pantalla de inicio.
               </p>
             </div>
+            <div class="card-links">
+              <span class="status-dev">En desarrollo</span>
+            </div>
           </article>
 
           <article class="card">
@@ -278,6 +296,9 @@
               <p>
                 Visor y editor de documentos PDF de escritorio ligero, diseñado para trabajar con archivos locales de forma ágil y sin consumo excesivo de recursos.
               </p>
+            </div>
+            <div class="card-links">
+              <span class="status-dev">En desarrollo</span>
             </div>
           </article>
         </div>
